@@ -5,6 +5,7 @@ using System.IO;
 
 public class SaveManager : MonoBehaviour
 {
+    public ProfileManager profileManager;
     //One instance thing that can be changed anywhere and it isn't affected by reloading scenes (Ez for saving and such)
     public static SaveManager instance;
 
@@ -68,7 +69,7 @@ public class SaveManager : MonoBehaviour
 
         else
         {
-            Debug.LogError("Could not find save file");
+            Debug.LogError("Could not find save file path");
         }
     }
 

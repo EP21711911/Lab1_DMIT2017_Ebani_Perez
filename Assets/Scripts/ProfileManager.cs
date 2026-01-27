@@ -22,7 +22,8 @@ public class ProfileManager : MonoBehaviour
     public TMP_Dropdown profileDropdown;
 
 
-    ProfileData selectedProfile;
+     ProfileData selectedProfile;
+    [SerializeField] private GameObject PreviousPanel;
 
     void Start()
     {
@@ -31,6 +32,7 @@ public class ProfileManager : MonoBehaviour
         //Double disable Just incase
         confirmCreateButton.interactable = false;
     }
+
 
     //We connect most of these methods into the buttons and this is easy because they have those bindable things in unity
     #region UI Menu
@@ -111,6 +113,12 @@ public class ProfileManager : MonoBehaviour
         selectPanel.SetActive(false);
         settingsPanel.SetActive(true);
     }
+
+    //public void SelectProfileBack()
+    //{
+    //   selectPanel.SetActive(false);
+        
+    //}
     #endregion
 
 
@@ -137,11 +145,12 @@ public class ProfileManager : MonoBehaviour
 
     public void PlayGame()
     {
-        // We’ll hook this later to Race Scene
         SceneManager.LoadScene("Game");
+        Debug.Log(selectedProfile.playerName);
+        
     }
 
-    void ReturnToMenu()
+    public void ReturnToMenu()
     {
         //Disable all other panels except menu (It's all a loop)
         createPanel.SetActive(false);

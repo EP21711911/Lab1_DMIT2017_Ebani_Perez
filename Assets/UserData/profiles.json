@@ -1,3 +1,18 @@
 {
-    "profiles": []
+    "profiles": [
+        {
+            "playerName": "sdzcfdsadfcs",
+            "vehicleType": "SUV",
+            "vehicleColor": "Orange",
+            "bestTime": Infinity,
+            "ghostData": []
+        },
+        {
+            "playerName": "EZZZZZZ",
+            "vehicleType": "SUV",
+            "vehicleColor": "Blue",
+            "bestTime": Infinity,
+            "ghostData": []
+        }
+    ]
 }

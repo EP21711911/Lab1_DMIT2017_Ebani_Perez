@@ -8,7 +8,17 @@ public class SaveManager : MonoBehaviour
     //One instance thing that can be changed anywhere and it isn't affected by reloading scenes (Ez for saving and such)
     public static SaveManager instance;
 
+    // Ez reference
+    public ProfileData currentProfile;
+
+    //All profiles list
+    public List<ProfileData> profiles = new List<ProfileData>();
+
+    //To keep track of times
+    public List<float> leaderboardTimes = new List<float>();
+
     //Save stuff later
+    string folderPath;
     string savePath; 
 
     private void Awake() //First thing that executes
@@ -19,8 +29,12 @@ public class SaveManager : MonoBehaviour
             instance = this;
             //Don't destroy the object because we are gonna need this whole thing for sharing data and then saving it
             DontDestroyOnLoad(gameObject);
-            //Path given by instructor
-            savePath = Application.persistentDataPath + "/profiles.json";
+
+
+            //Application.datapath is your assets, and then we select a folder
+            folderPath = Path.Combine(Application.dataPath, "UserData");
+
+            savePath = Path.Combine(folderPath, "profiles.json");
             LoadProfiles();
         }
         else
@@ -29,33 +43,32 @@ public class SaveManager : MonoBehaviour
         }
     }
 
-    //All profiles list
-    public List<ProfileData> profiles = new List<ProfileData>();
-
-    // Ez reference
-    public ProfileData currentProfile;
-
-    //To keep track of times
-    public List<float> leaderboardTimes = new List<float>();
 
 
     [System.Serializable]
-    public class ProfileListWrapper {
+    public class ProfileListClass {
         public List<ProfileData> profiles;
     }
 
-
     public void SaveProfiles()
     {
-        string json = JsonUtility.ToJson(new ProfileListWrapper { profiles = profiles }, true);
+        string json = JsonUtility.ToJson(new ProfileListClass { profiles = profiles }, true);
+        File.WriteAllText(savePath, json);
+        Debug.Log(savePath);
     }
 
+    [ContextMenu("JSON Load")]
     public void LoadProfiles()
     {
         if (File.Exists(savePath))
         {
             string json = File.ReadAllText(savePath);
-            profiles = JsonUtility.FromJson<ProfileListWrapper>(json).profiles;
+            profiles = JsonUtility.FromJson<ProfileListClass>(json).profiles;
+        }
+
+        else
+        {
+            Debug.LogError("Could not find save file");
         }
     }
 

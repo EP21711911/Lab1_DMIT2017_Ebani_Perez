@@ -10,6 +10,7 @@ public class ProfileManager : MonoBehaviour
     public GameObject createPanel;
     public GameObject selectPanel;
     public GameObject settingsPanel;
+    public GameObject confirmDeletePanel;
 
     [Header("Create Profile UI")]
     public TMP_InputField playerNameInput;
@@ -20,8 +21,6 @@ public class ProfileManager : MonoBehaviour
     [Header("Select Profile UI")]
     public TMP_Dropdown profileDropdown;
 
-    [Header("Delete Confirm Panel")]
-    public GameObject deleteConfirmPanel;
 
     ProfileData selectedProfile;
 
@@ -115,7 +114,18 @@ public class ProfileManager : MonoBehaviour
     #endregion
 
 
-    #region Prfile Settings Panel
+    #region Profile Settings Panel
+
+    public void ConfirmDeletePanel()
+    {
+        settingsPanel.SetActive(false);
+        confirmDeletePanel.SetActive(true);
+    }
+    public void ConfirmDeleteBack()
+    {
+        confirmDeletePanel.SetActive(true);
+        confirmDeletePanel.SetActive(false);
+    }
     public void DeleteProfile()
     {
         //Whatever we selected before we just get it and we can delete it from the list
@@ -137,7 +147,9 @@ public class ProfileManager : MonoBehaviour
         createPanel.SetActive(false);
         selectPanel.SetActive(false);
         settingsPanel.SetActive(false);
+        confirmDeletePanel.SetActive(false);
         menuPanel.SetActive(true);
+ 
     }
     #endregion
 }

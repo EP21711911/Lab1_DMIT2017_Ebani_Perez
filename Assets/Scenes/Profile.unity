@@ -1173,7 +1173,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &250530293
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3514,6 +3514,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaveManager
   profileManager: {fileID: 685756327}
+  currentProfile:
+    playerName: 
+    vehicleType: 
+    vehicleColor: 
+    bestTime: 0
+    ghostData:
+      ghostDataFrames: []
   profiles: []
   leaderboardTimes: []
 --- !u!114 &685756327
@@ -6762,7 +6769,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1433036865
 RectTransform:
   m_ObjectHideFlags: 0

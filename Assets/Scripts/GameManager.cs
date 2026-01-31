@@ -20,6 +20,7 @@ public class GameManager : MonoBehaviour
 
 
     GameObject playerVehicle;
+    public GameObject ghostCarPrefab;
     public Transform spawnPoint;
 
     private void Start()
@@ -39,6 +40,8 @@ public class GameManager : MonoBehaviour
             Debug.LogWarning("Profile is NUll");
         }
 
+        //Start the race
+        RaceTimer.Instance.StartTimer();
     }
 
     void SpawnPlayerVehicle(ProfileData profile)
@@ -78,6 +81,4 @@ public class GameManager : MonoBehaviour
         Renderer renderer = vehicle.GetComponentInChildren<Renderer>();
         renderer.material = material;
     }
-
-
 }

@@ -10,11 +10,16 @@ public class ProfileData {
     public string vehicleColor;
     public float bestTime;
 
-    public List<GhostDataFrame> ghostData;
+    public GhostData ghostData;
 
 }
 
 [System.Serializable]
+public class GhostData {
+    public List<GhostDataFrame> ghostDataFrames = new List<GhostDataFrame>();
+}
+
+[Serializable]
 public class GhostDataFrame {
     public Vector3 position;
     public Vector3 rotation;

@@ -4,13 +4,17 @@ using UnityEngine.SceneManagement;
 
 public class Play : MonoBehaviour
 {
-    public static int CurrentScene = 0;
-
     // Function to load a specific scene by its build index
-    public void LoadScene()
+    public void LoadMenu()
     {
-        CurrentScene ++;
-        SceneManager.LoadScene(CurrentScene);
+        SceneManager.LoadScene("Game");
     }
-
+    public void LoadProfile()
+    {
+        SceneManager.LoadScene("Profile");
+    }
+    public void LoadGame()
+    {
+        SceneManager.LoadScene("Game");
+    }
 }

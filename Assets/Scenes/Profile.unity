@@ -3513,13 +3513,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc3add818f63d664d98eef61c873a588, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SaveManager
-  profileManager: {fileID: 0}
-  currentProfile:
-    playerName: 
-    vehicleType: 
-    vehicleColor: 
-    bestTime: 0
-    ghostData: []
+  profileManager: {fileID: 685756327}
   profiles: []
   leaderboardTimes: []
 --- !u!114 &685756327
@@ -3544,7 +3538,6 @@ MonoBehaviour:
   vehicleColorDropdown: {fileID: 1360138652}
   confirmCreateButton: {fileID: 1344565625}
   profileDropdown: {fileID: 447279988}
-  PreviousPanel: {fileID: 0}
 --- !u!1 &687806994
 GameObject:
   m_ObjectHideFlags: 0

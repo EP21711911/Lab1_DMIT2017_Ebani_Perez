@@ -22,8 +22,8 @@ public class ProfileManager : MonoBehaviour
     public TMP_Dropdown profileDropdown;
 
 
-     ProfileData selectedProfile;
-    [SerializeField] private GameObject PreviousPanel;
+    ProfileData selectedProfile;
+    
 
     void Start()
     {
@@ -108,6 +108,8 @@ public class ProfileManager : MonoBehaviour
         //Get the index value of the selected thing
         int index = profileDropdown.value;
         //Find the index so we can select a profile (Ez reference incase of deletion)
+        //We add a reference of what data we selected to saveManager
+        SaveManager.instance.currentProfile = 
         selectedProfile = SaveManager.instance.profiles[index];
 
         selectPanel.SetActive(false);
@@ -147,7 +149,6 @@ public class ProfileManager : MonoBehaviour
     {
         SceneManager.LoadScene("Game");
         Debug.Log(selectedProfile.playerName);
-        
     }
 
     public void ReturnToMenu()

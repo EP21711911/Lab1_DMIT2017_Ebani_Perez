@@ -8,8 +8,7 @@ public class SaveManager : MonoBehaviour
     public ProfileManager profileManager;
     //One instance thing that can be changed anywhere and it isn't affected by reloading scenes (Ez for saving and such)
     public static SaveManager instance;
-
-    // Ez reference
+    
     public ProfileData currentProfile;
 
     //All profiles list

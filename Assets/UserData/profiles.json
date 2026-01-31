@@ -1,14 +1,28 @@
 {
     "profiles": [
         {
-            "playerName": "sdzcfdsadfcs",
+            "playerName": "EZZZZZZ",
             "vehicleType": "SUV",
+            "vehicleColor": "Blue",
+            "bestTime": Infinity,
+            "ghostData": []
+        },
+        {
+            "playerName": "BBBBB",
+            "vehicleType": "SUV",
+            "vehicleColor": "Green",
+            "bestTime": Infinity,
+            "ghostData": []
+        },
+        {
+            "playerName": "TTTTTT",
+            "vehicleType": "Seddan",
             "vehicleColor": "Orange",
             "bestTime": Infinity,
             "ghostData": []
         },
         {
-            "playerName": "EZZZZZZ",
+            "playerName": "Q",
             "vehicleType": "SUV",
             "vehicleColor": "Blue",
             "bestTime": Infinity,
